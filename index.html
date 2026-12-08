@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8eaf2">
+<title>Cuppidoo, Tuppit & Dozzy</title>
+<style>
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#fff9fc;
+  color:#51445a;
+}
+header {
+  text-align:center;
+  padding:28px 16px;
+  background:linear-gradient(135deg,#f8dce9,#e5e2fa,#d9f0ed);
+}
+h1 { font-size:27px; margin:8px 0; }
+header p { font-size:13px; }
+nav {
+  display:flex;
+  justify-content:space-around;
+  padding:14px 4px;
+  background:white;
+  position:sticky;
+  top:0;
+  z-index:2;
+}
+nav button {
+  border:0;
+  background:none;
+  color:#65536c;
+  font-size:12px;
+  padding:8px 5px;
+}
+main { padding:20px 16px; }
+h2 { font-size:20px; }
+.intro {
+  background:#f3eaf8;
+  border-radius:18px;
+  padding:20px;
+  text-align:center;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.card {
+  background:white;
+  border-radius:17px;
+  padding:18px 10px;
+  text-align:center;
+  box-shadow:0 3px 12px #d9cbd933;
+}
+.art {
+  height:105px;
+  display:grid;
+  place-items:center;
+  background:#f5eafa;
+  border-radius:13px;
+  font-size:43px;
+}
+.card h3 { margin:12px 0 5px; }
+.card p { font-size:12px; }
+button.action {
+  border:0;
+  border-radius:20px;
+  background:#d9b9df;
+  padding:10px 15px;
+  color:#493b52;
+  margin-top:8px;
+}
+button:active { opacity:.7; }
+footer {
+  text-align:center;
+  padding:25px;
+  font-size:12px;
+}
+#message { text-align:center; margin:15px 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>✨ 🧁 🍄 ☁️ ✨</div>
+  <h1>Cuppidoo, Tuppit & Dozzy</h1>
+  <p>A little world of imagination</p>
+</header>
+
+<nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('wallpapers')">Wallpapers</button>
+  <button onclick="showPage('characters')">Characters</button>
+  <button onclick="showPage('studio')">AR Studio</button>
+  <button onclick="showPage('favourites')">♡ Saved</button>
+</nav>
+
+<main id="app"></main>
+<footer>Made with love ✨</footer>
+
+<script>
+const saved = JSON.parse(
+  localStorage.getItem('savedWallpapers') || '[]'
+);
+
+const characters = [
+  {name:'Cuppidoo',symbol:'🧁',description:'Meet Cuppidoo!'},
+  {name:'Tuppit',symbol:'🍄',description:'Meet Tuppit!'},
+  {name:'Dozzy',symbol:'☁️',description:'Meet Dozzy!'}
+];
+
+const designs = [
+  'Rainbow Dreams',
+  'Secret Garden',
+  'Little Adventures',
+  'Pastel Paradise'
+];
+
+function showPage(page) {
+ const app=document.getElementById('app');
+
+ if(page==='home') {
+ app.innerHTML=`
+ <section class="intro">
+ <h2>Welcome to our little world!</h2>
+ <p>Discover magical wallpapers and meet your favourite characters.</p>
+ <button class="action" onclick="showPage('wallpapers')">Explore wallpapers</button>
+ </section>
+ <h2>Meet the trio</h2>
+ <div class="grid">
+ ${characters.map(c=>`
+ <div class="card">
+ <div class="art">${c.symbol}</div>
+ <h3>${c.name}</h3>
+ <p>${c.description}</p>
+ </div>`).join('')}
+ </div>`;
+ }
+
+ if(page==='characters') {
+ app.innerHTML='<h2>Meet our characters</h2><div class="grid">'+
+ characters.map(c=>`
+ <div class="card">
+ <div class="art">${c.symbol}</div>
+ <h3>${c.name}</h3>
+ <p>${c.description}</p>
+ </div>`).join('')+'</div>';
+ }
+
+ if(page==='wallpapers') {
+ app.innerHTML='<h2>Wallpaper collections</h2><div class="grid">'+
+ designs.map((d,i)=>`
+ <div class="card">
+ <div class="art">${['🌈','🌸','✨','🦋'][i]}</div>
+ <h3>${d}</h3>
+ <button class="action" onclick="saveDesign('${d}')">♡ Save</button>
+ </div>`).join('')+'</div>';
+ }
+
+ if(page==='favourites') {
+ app.innerHTML='<h2>My saved designs</h2>'+
+ (saved.length ? saved.map(d=>`
+ <div class="card"><h3>${d}</h3></div>`
+ ).join('') : '<p>No favourites saved yet.</p>');
+ }
+
+ if(page==='studio') {
+ app.innerHTML=`
+ <h2>AR Room Studio</h2>
+ <div class="intro">
+ <div style="font-size:65px">🏡</div>
+ <h3>Your room, your imagination</h3>
+ <p>Our AR wallpaper preview is coming to life!</p>
+ <button class="action" onclick="showPage('wallpapers')">Choose a design</button>
+ </div>
+ <p>Camera-based room previews will be added in our next development phase.</p>`;
+ }
+}
+
+function saveDesign(name) {
+ if(!saved.includes(name)) saved.push(name);
+ localStorage.setItem('savedWallpapers',JSON.stringify(saved));
+ document.getElementById('message').textContent =
+ name+' saved to favourites!';
+}
+
+document.body.insertAdjacentHTML(
+ 'beforeend','<div id="message"></div>'
+);
+
+showPage('home');
+</script>
+</body>
+</html>
