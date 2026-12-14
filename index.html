@@ -155,7 +155,7 @@ function showPage(page) {
  if(page==='wallpapers') {
  app.innerHTML='<h2>Wallpaper collections</h2><div class="grid">'+
  designs.map((d,i)=>`
- <div class="card">
+ <div class="card" onclick="openCollection('${d}')">
  <div class="art">${['🌈','🌸','✨','🦋'][i]}</div>
  <h3>${d}</h3>
  <button class="action" onclick="saveDesign('${d}')">♡ Save</button>
@@ -192,7 +192,12 @@ function saveDesign(name) {
 document.body.insertAdjacentHTML(
  'beforeend','<div id="message"></div>'
 );
-
+function openCollection(name) {
+  document.getElementById('app').innerHTML =
+    '<h2>' + name + '</h2>' +
+    '<p>Explore this beautiful collection!</p>' +
+    '<button class="action" onclick="showPage(\'wallpapers\')">Back to collections</button>';
+}
 showPage('home');
 </script>
 </body>
